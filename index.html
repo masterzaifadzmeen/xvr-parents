@@ -1,108 +1,159 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dashboard Ibu Bapa Tingkatan 2</title>
-<link rel="icon" href="gambar/ikon-192.png"><link rel="apple-touch-icon" href="gambar/ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Kalendar PB dan Lawatan 2027</title>
+<link rel="icon" href="../gambar/ikon-192.png"><link rel="apple-touch-icon" href="../gambar/ikon-180.png"><link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#6b1f2a">
-<meta property="og:title" content="Dashboard Ibu Bapa Tingkatan 2"><meta property="og:type" content="website"><meta property="og:url" content="https://exaviour2630.web.app/"><meta property="og:image" content="https://exaviour2630.web.app/gambar/thumb.png">
-<meta name="claude:search" content="Dashboard ibu bapa Tingkatan 2 SBP Integrasi Rawang sesi 2027. Gelang maroon dan emas mengira hari ke Pulang Bermalam (PB) seterusnya, dengan tarikh lawatan, peringatan yuran ikut bulan, serta dua butang ke checklist yuran dan kalendar PB. Boarding school parent portal and home page.">
+<meta property="og:title" content="Kalendar PB dan Lawatan 2027"><meta property="og:type" content="website"><meta property="og:url" content="https://exaviour2630.web.app/kalendar/"><meta property="og:image" content="https://exaviour2630.web.app/gambar/thumb.png">
+<meta name="claude:search" content="Kalendar interaktif Pulang Bermalam (PB) dan lawatan ibu bapa Tingkatan 2 SEPINTAR 2027. Ibu bapa tekan tarikh untuk lihat PB wajib, PB pilihan, tarikh balik, tarikh cuti dan waktu lawatan, Sambutan Hari Lahir EXAVIOUR setiap suku, serta tapis ikut jenis. Setiap hari ada tarikh Hijrah dalam angka Arab, cuti sekolah KPM Kumpulan B dan cuti umum Selangor. Boarding school calendar for parents in maroon, gold and white.">
 <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--u:clamp(5px,1vh,8.4px);--m:#6b1f2a;--g:#e0a43a;--ink:#2e1418;--k:#f3d9a4}
-@supports(height:1dvh){:root{--u:clamp(5px,1dvh,8.4px)}}
+:root{--u:#5b4080;--m:#6b1f2a;--ms:#f3dfe0;--g:#e0a43a;--gs:#fbeccb;--v:#2e6b45;--k:#3d6384;--ks:rgba(74,128,176,.18);--bg:#fbf7ef;--ink:#2e1418;--mute:#6d5a55;--line:#e6dccb}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#fbf7ef;color:var(--ink);font:400 16px/1.2 Alatsi,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0;font-weight:400}a{color:inherit;text-decoration:none}
-svg{display:block}.i{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 Alatsi,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0;font-weight:400}h2{font-size:19px;text-align:center}
+button{font:inherit;color:inherit;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+main{max-width:620px;margin:auto;padding:16px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.t{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#atas{background:var(--m);color:#fff;border-bottom:5px solid var(--g);padding:calc(var(--u)*1.7) 16px calc(var(--u)*1.4);display:grid;gap:calc(var(--u)*1.1);justify-items:center}
-.kp{display:flex;align-items:center;justify-content:center;gap:14px}.kp img{width:calc(var(--u)*8);height:calc(var(--u)*8);flex:none}
-.kp h1{font-size:clamp(20px,calc(var(--u)*3),25px);line-height:1.1}.kp p{color:var(--k);font-size:14px;margin-top:3px}
-#gl{position:relative;width:calc(var(--u)*24.5);height:calc(var(--u)*24.5)}#gl svg{width:100%;height:100%}
-#gl div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#no{font-size:calc(var(--u)*8.6);line-height:.95}#no.s{font-size:calc(var(--u)*4.2)}#ke{color:var(--k);font-size:clamp(13px,calc(var(--u)*2),17px);margin-top:2px}
-#tk{width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
-#tk div{display:flex;flex-direction:column;align-items:center;gap:2px}#tk svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}
-#tk b{font-weight:400;line-height:1.1;font-size:clamp(17px,calc(var(--u)*2.6),22px)}#tk small{line-height:1.15;font-size:13px;color:var(--k)}
+header{background:var(--m);color:#fff;border-bottom:5px solid var(--g);padding:22px 16px;text-align:center}
+header img{width:116px;height:116px;display:block;margin:0 auto 12px}
+header h1{font-size:30px;line-height:1.1}header p{color:#f3d9a4;margin-top:6px}
+#nx{font-size:30px;line-height:1.15;color:var(--m);margin:4px 0}
 </style>
-<header id="atas">
-<div class="kp"><img src="gambar/logo-ibu-bapa.webp" alt="Logo Ibu Bapa Exaviour, Batch 2026-2030"><div><h1>Dashboard Ibu Bapa</h1><p>Tingkatan 2 · Sesi 2027</p></div></div>
-<div id="gl"><svg id="rg" viewBox="0 0 260 260" aria-hidden="true"></svg><div><span id="no"></span><span id="ke"></span></div></div>
-<div id="tk"></div>
-</header>
-<style>
-main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:calc(var(--u)*1.7) 18px calc(var(--u)*1.4);display:flex;flex-direction:column;gap:calc(var(--u)*1.5)}
-#yr{display:block;background:#fff;border:2px solid var(--g);border-radius:10px;overflow:hidden;text-align:center}
-#yr h2{background:var(--g);font-size:clamp(16px,calc(var(--u)*2.3),19px);line-height:1.1;padding:calc(var(--u)*.9) 10px}
-#yi{display:flex;justify-content:center;padding:calc(var(--u)*1.2) 4px}
-#yi div{flex:0 1 33.33%;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;line-height:1.15;white-space:nowrap}
-#yi span{width:calc(var(--u)*6.4);height:calc(var(--u)*6.4);border-radius:10px;background:#fbeccb;color:var(--m);display:flex;align-items:center;justify-content:center;margin-bottom:2px}
-#yi svg{width:calc(var(--u)*4);height:calc(var(--u)*4)}#yi small{font-size:13px;color:#6d5a55}
-.bt{flex:1;max-height:270px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.bt a{min-height:calc(var(--u)*18);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8);text-align:center;font-size:clamp(17px,calc(var(--u)*2.6),21px);line-height:1.1;padding:6px}
-.bt svg{width:calc(var(--u)*12);height:calc(var(--u)*12)}
-.nt{text-align:center;font-size:13px;line-height:1.2;color:#6d5a55}
-</style>
+<header><a class="blk" href="../" aria-label="Kembali ke dashboard"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 4l-7 7 7 7"/></svg></a><img src="../gambar/logo-ibu-bapa.webp" alt="Logo Ibu Bapa Exaviour, Batch 2026-2030"><h1>Kalendar PB dan Lawatan</h1><p>Tingkatan 2, SEPINTAR 2027</p></header>
 <main>
-<a id="yr" href="yuran/"><h2 id="yt"></h2><div id="yi"></div></a>
-<nav class="bt" aria-label="Pautan utama">
-<a href="yuran/" style="background:var(--g)">
-<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M20 8h60v88l-10-7-10 7-10-7-10 7-10-7-10 7z" fill="#fff"/><path d="M29 20h12v12H29zM29 38h12v12H29z" fill="#6b1f2a"/><path d="M31.500 26l2.800 2.800 4.800-6M31.500 44l2.800 2.800 4.800-6" stroke="#fff" stroke-width="2.400"/><path d="M48 26h23M48 44h23" stroke="#6b1f2a" stroke-width="4"/><text x="50" y="75" text-anchor="middle" font-size="20" fill="#6b1f2a">RM</text></svg>Yuran<br>&amp; Bajet</a>
-<a href="kalendar/" style="background:var(--m);color:#fff">
-<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="16" width="76" height="74" rx="7" fill="#fff"/><path d="M12 38V23a7 7 0 0 1 7-7h62a7 7 0 0 1 7 7v15z" fill="#e0a43a"/><path d="M31 8v16M69 8v16" stroke="#fff" stroke-width="6"/><g fill="#f0d19d"><path d="M21 45h11v10H21zM36.500 45h11v10h-11zM52 45h11v10H52zM67.500 45h11v10h-11zM21 59.500h11v10H21zM36.500 59.500h11v10h-11zM67.500 59.500h11v10h-11zM21 74h11v10H21zM36.500 74h11v10h-11zM52 74h11v10H52zM67.500 74h11v10h-11z"/></g><path d="M52 59.500h11v10H52z" fill="#6b1f2a"/></svg>Kalendar PB<br>&amp; Lawatan</a>
-</nav>
-<p class="nt">Tertakluk kepada makluman pihak sekolah.</p>
+<section class="c pb" style="text-align:center"><p class="t">PB seterusnya</p><p id="nx"></p><p id="nd"></p></section>
+<style>
+#fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fl button{height:46px;font-size:15px;gap:7px;line-height:1}
+#fl button[aria-pressed=false]{background:transparent;color:var(--mute);border-style:dashed}
+#fl button[aria-pressed=false] i{opacity:.35}
+#fl i{width:12px;height:12px;border-radius:3px;flex:none}
+</style>
+<div id="fl" role="group" aria-label="Tapis kalendar">
+<button data-f="W" aria-pressed="true"><i style="background:var(--m)"></i>PB wajib</button>
+<button data-f="P" aria-pressed="true"><i style="background:var(--g)"></i>PB pilihan</button>
+<button data-f="L" aria-pressed="true"><i style="background:var(--v);border-radius:50%"></i>Lawatan</button>
+<button data-f="C" aria-pressed="true"><i style="background:var(--ks);border:1px solid var(--k)"></i>Cuti</button>
+<button data-f="B" aria-pressed="true"><svg class="kek" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500c1.700 2 2.200 2.900 2.200 3.900a2.200 2.200 0 0 1-4.400 0c0-1 .5-1.900 2.200-3.900z" fill="#e0a43a"/><path d="M11 8h2v3h-2zM5 11h14a2 2 0 0 1 2 2v2.300c-1.500 0-1.500 1.500-3 1.500s-1.500-1.500-3-1.500-1.500 1.500-3 1.500-1.500-1.500-3-1.500-1.500 1.500-3 1.500-1.500-1.500-3-1.500V13a2 2 0 0 1 2-2zM3 17.700c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1V22H3z" fill="currentColor"/></svg>Hari Lahir</button></div>
+<style>
+#nav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;margin-bottom:10px}
+#nav button{height:46px}#nav h2{font-size:22px;line-height:1.2}#nav p{text-align:center;font-size:15px;color:var(--m)}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#gd button{position:relative;display:block;height:64px;border:1px solid var(--line);line-height:1}
+#gd button span{position:absolute;left:0;right:0;top:20px;font-size:19px}
+#gd em{position:absolute;right:4px;top:4px;font:400 14px/1 "Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:var(--m)}
+#gd u{position:absolute;left:0;right:0;bottom:6px;height:12px;display:flex;gap:4px;align-items:center;justify-content:center;text-decoration:none}
+#gd small{font-size:12px;line-height:1}#gd .A small{font-size:11px}
+#gd i{width:7px;height:7px;border-radius:50%;background:var(--v)}
+#gd .C{background:var(--ks);border-color:transparent;color:#234560}
+#gd .W{background:var(--ms);border-color:var(--ms);color:var(--m)}#gd .P{background:var(--gs);border-color:var(--gs);color:#5c3d00}
+#gd .W.b{background:var(--m);color:#fff}#gd .P.b{background:var(--g);color:var(--ink)}
+#gd .W.b em{color:#fff}#gd .P.b em{color:var(--ink)}
+#gd .A{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}
+#gd button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.r{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.k{display:flex;align-items:center;justify-content:center;height:28px;border-radius:4px;font-size:14px;line-height:1}
+.k.W{background:var(--m);color:#fff}.k.P{background:var(--g)}.k.L{background:var(--v);color:#fff}.k.C{background:var(--k);color:#fff}.k.A{background:#fff;border:1px solid var(--m);color:var(--m)}
+.r span{display:block}.r .k{display:flex}
+.n{text-align:center;padding-top:8px}
+h2+div{margin-top:10px}
+</style>
+<section class="c kc"><div id="nav">
+<button id="pv" aria-label="Bulan sebelum"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4l-6 6 6 6"/></svg></button>
+<div aria-live="polite"><h2 id="mt"></h2><p id="hm"></p></div>
+<button id="nt" aria-label="Bulan berikut"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.5 4l6 6-6 6"/></svg></button></div>
+<p class="t" style="text-align:center;margin-bottom:10px">Tengah: Masihi, Atas kanan: Hijrah</p>
+<div class="g t" id="wd" style="margin-bottom:6px"></div><div class="g" id="gd"></div></section>
+<section class="c" aria-live="polite"><h2 id="dh"></h2><div id="dt"></div></section>
+<section class="c"><h2>PB bulan ini</h2><div id="ls"></div></section>
+<section class="c" id="cs"><h2>Cuti sekolah bulan ini</h2><div id="lc"></div></section>
+<p class="t" style="text-align:center">PB dan lawatan tertakluk kepada perubahan pihak sekolah. Cuti sekolah ikut KPM Kumpulan B dan cuti umum Selangor. Ramadan, Syawal dan Zulhijjah muktamad selepas pengumuman rasmi. Tarikh Hijrah bermula selepas Maghrib hari sebelumnya.</p>
 </main>
-<script src="data/kalendar.js"></script>
-<script src="data/yuran.js"></script>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root{--h:clamp(40px,calc((100vh - 356px)/6),56px)}@supports(height:1dvh){:root{--h:clamp(40px,calc((100dvh - 356px)/6),56px)}}
+header{padding:9px 12px;border-bottom-width:4px}header img,header p{display:none}header h1{font-size:20px}
+main{gap:8px;padding:8px 12px 20px}.c{padding:8px 10px}
+.pb{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 10px!important}
+.pb .t{display:none}#nx{flex:none;font-size:19px;margin:0;white-space:nowrap}#nd{font-size:14px;line-height:1.2}
+#fl{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#fl button{height:34px;font-size:13px;gap:5px;white-space:nowrap}#fl i{width:10px;height:10px}
+#nav{grid-template-columns:44px minmax(0,1fr) 44px;margin-bottom:5px}#nav button{height:38px}#nav h2{font-size:19px;line-height:1.1}#nav p{font-size:13px;line-height:1.2}
+.kc>p.t{display:none}#wd{font-size:13px;line-height:1.1;margin-bottom:3px!important}
+.g{gap:3px}#gd button{height:var(--h)}#gd button span{top:calc(var(--h)/2 - 9px);font-size:17px}
+#gd em{font-size:12px;right:3px;top:3px}#gd u{bottom:2px;height:11px}#gd small,#gd .A small{font-size:11px}#gd i{width:6px;height:6px}
+#dh{font-size:16px;line-height:1.2}#dh br{display:none}#dh span{font-size:14px!important;margin-left:8px;white-space:nowrap}h2+div{margin-top:5px}
+.r{padding:6px 0;line-height:1.2}.k{height:25px}
+#fl{display:flex;gap:4px}#fl button{flex:1 1 auto;padding:0 4px;font-size:clamp(11.5px,3.25vw,13px);gap:4px}#fl i{width:9px;height:9px}
+#gd .B{background:var(--u);border-color:var(--u);color:#fff}#gd .B em{color:#fff}#gd .B i{background:#8fd0a6}
+.k.B{background:var(--u);color:#fff}
+.kek{display:block;flex:none}#fl .kek{width:14px;height:14px;color:var(--u)}#fl button[aria-pressed=false] .kek{opacity:.35}
+#gd .B span{top:calc(var(--h)/2 - 14px)}#gd .B u{height:22px;bottom:2px;gap:3px}#gd .kek{width:22px;height:22px}#gd .B u i{position:absolute;left:5px;bottom:calc(var(--h) - 15px)}
+.k.B{gap:5px;height:30px}.k .kek{width:19px;height:19px}
+</style>
+
+<script src="../data/kalendar.js"></script>
 <script>
 {
-const{PB:E,MASUK,TAMAT}=window.KALENDAR,Y=window.DATA_YURAN.IKUT_BULAN; // folder data/
-const BP=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],BS=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogos","Sep","Okt","Nov","Dis"];
-const IK={asrama:'<path d="M6 20L20 8l14 12M10 18v16h20V18M17 34V25h6v9"/>',lawat:'<circle cx="14" cy="13" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 33c0-7 4-11 9-11s9 4 9 11M24 24c6-2 11 2 11 9"/>',balik:'<path d="M7 12h26v20H7zM14 12V7h12v5M7 20h26M20 18v5"/>',cuti:'<path d="M7 10h26v24H7zM7 17h26M14 6v7M26 6v7M14 25l4 4 8-7"/>',
-makan:'<path d="M5 20h30c0 8-6 14-15 14S5 28 5 20zM14 13c-3-3 2-4 0-8M22 13c-3-3 2-4 0-8"/>',kop:'<path d="M8 14h24l2 20H6zM14 18v-6a6 6 0 0 1 12 0v6"/>',maj:'<path d="M20 11c-4-3-9-4-15-4v23c6 0 11 1 15 4 4-3 9-4 15-4V7c-6 0-11 1-15 4zM20 11v23"/>',pibg:'<circle cx="20" cy="12" r="6"/><path d="M8 34c0-8 5-13 12-13s12 5 12 13"/>'};
-const ik=k=>`<svg class="i" viewBox="0 0 40 40" aria-hidden="true">${IK[k]}</svg>`;
-const $=i=>document.getElementById(i),D=k=>new Date(2027,+k.slice(0,2)-1,+k.slice(3));
-const K=d=>String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const T=k=>+k.slice(3)+" "+BS[+k.slice(0,2)-1];
-const lawat=k=>{const w=D(k).getDay(),e=E.find(e=>k>=e[0]&&k<=e[2]);return(w===0||w===6)&&k>MASUK&&k<=TAMAT&&!(e&&e[3]==="W")};
-const draw=()=>{
- const now=new Date();now.setHours(0,0,0,0);
- const beza=k=>Math.round((D(k)-now)/864e5);
- const pb=E.find(e=>beza(e[0])>=0);
- let lw=null;for(let d=new Date(Math.max(now,D(MASUK)));d<=D(TAMAT);d.setDate(d.getDate()+1))if(lawat(K(d))){lw=K(d);break}
- const masuk=beza(MASUK)>=0;
- const n=pb?beza(pb[0]):0,N=Math.max(n,24),lps=N-n,mark={};
- if(pb&&n){if(lw)mark[lps+beza(lw)]="#8fd0a6";if(masuk)mark[lps+beza(MASUK)]="#fff";mark[N]="#e0a43a"}
- let s="";for(let i=1;i<=N;i++){const a=(i/N*360-90)*Math.PI/180,c=n?mark[i]:pb?"#e0a43a":null,r=c&&n?122:116,w=Math.min(c&&n?15:9,560/N*(c&&n?1:.7));
-  s+=`<path d="M${(130+92*Math.cos(a)).toFixed(1)} ${(130+92*Math.sin(a)).toFixed(1)}L${(130+r*Math.cos(a)).toFixed(1)} ${(130+r*Math.sin(a)).toFixed(1)}" stroke="${c||(n&&i<=lps?"#833c47":"#c98f96")}" stroke-width="${w.toFixed(1)}"/>`}
- $("rg").innerHTML=s;
- $("no").textContent=!pb?"Selesai":n||"Hari ini";$("no").className=n?"":"s";$("ke").textContent=!pb?"PB 2027":n?"hari ke PB":"Balik PB";
- const it=[];
- if(masuk)it.push([MASUK,"asrama","Masuk asrama","#fff"]);
- if(lw)it.push([lw,"lawat","Lawatan","#8fd0a6"]);
- if(pb){it.push([pb[0],"balik",pb[3]==="W"?"PB wajib":"PB pilihan","#e0a43a"]);if(!masuk)it.push([pb[2],"cuti","Akhir cuti PB","#fff"])}
- it.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
- $("tk").style.gridTemplateColumns=`repeat(${it.length||1},minmax(0,1fr))`;
- $("tk").innerHTML=it.map(x=>`<div><span style="color:${x[3]}">${ik(x[1])}</span><b>${T(x[0])}</b><small>${x[2]}</small></div>`).join("");
- const th=now.getFullYear(),b=th<2027?0:th>2027?12:now.getMonth(),m=Object.keys(Y).map(Number).find(x=>x>=b);
- $("yt").textContent=m===undefined?"Yuran 2027: semak rekod anda":(m===b?"Yuran perlu dibayar: ":"Yuran seterusnya: ")+BP[m];
- $("yi").hidden=m===undefined;$("yi").style.display=m===undefined?"none":"";
- $("yi").innerHTML=(Y[m]||[]).map(x=>`<div><span>${ik(x[0])}</span>${x[1]}${x[2]?`<small>${x[2]}</small>`:""}</div>`).join("");
-};
-draw();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
-setInterval(draw,6e5);
+const{PB:E,CUTI:Q,HARI_LAHIR:HL,NAMA_HARI_LAHIR:NHL,MASUK,TAMAT}=window.KALENDAR; // data/kalendar.js
+// Awal bulan Hijri ikut takwim Malaysia: [tahun, bulan, hari, nama, singkatan, tahun Hijri]
+const Hj=[[2026,12,11,"Rejab","Rej",1448],[2027,1,10,"Syaaban","Sya",1448],[2027,2,8,"Ramadan","Ram",1448],[2027,3,10,"Syawal","Syw",1448],[2027,4,9,"Zulkaedah","Zkh",1448],[2027,5,8,"Zulhijjah","Zhj",1448],[2027,6,6,"Muharam","Muh",1449],[2027,7,6,"Safar","Saf",1449],[2027,8,4,"Rabiulawal","Raw",1449],[2027,9,2,"Rabiulakhir","Rak",1449],[2027,10,2,"Jamadilawal","Jaw",1449],[2027,10,31,"Jamadilakhir","Jak",1449],[2027,11,30,"Rejab","Rej",1449],[2027,12,29,"Syaaban","Sya",1449]].map(x=>({t:new Date(x[0],x[1]-1,x[2]),n:x[3],s:x[4],y:x[5]}));
+const hj=k=>{const d=D(k),x=Hj.filter(x=>x.t<=d).pop();return{d:Math.round((d-x.t)/864e5)+1,n:x.n,s:x.s,y:x.y}};
+const ar=n=>String(n).replace(/\d/g,c=>"٠١٢٣٤٥٦٧٨٩"[c]);
+const hs=k=>{const x=hj(k);return`${x.d} ${x.n} ${x.y}H`};
+const CQ=k=>on.C?Q.filter(q=>k>=q[0]&&k<=q[1]):[];
+const KEK=`<svg class="kek" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500c1.700 2 2.200 2.900 2.200 3.900a2.200 2.200 0 0 1-4.400 0c0-1 .5-1.900 2.200-3.900z" fill="#e0a43a"/><path d="M11 8h2v3h-2zM5 11h14a2 2 0 0 1 2 2v2.300c-1.500 0-1.500 1.500-3 1.500s-1.500-1.500-3-1.500-1.500 1.500-3 1.500-1.500-1.500-3-1.500-1.500 1.500-3 1.500-1.500-1.500-3-1.500V13a2 2 0 0 1 2-2zM3 17.700c1.500 0 1.500 1 3 1s1.500-1 3-1 1.500 1 3 1 1.500-1 3-1 1.500 1 3 1 1.500-1 3-1V22H3z" fill="currentColor"/></svg>`;
+const M=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],H=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],N={W:"Wajib",P:"Pilihan"};
+const $=i=>document.getElementById(i),on={W:true,P:true,L:true,C:true,B:true};
+const K=(a,b)=>String(a+1).padStart(2,"0")+"-"+String(b).padStart(2,"0"),D=k=>new Date(2027,+k.slice(0,2)-1,+k.slice(3));
+const T=k=>+k.slice(3)+" "+M[+k.slice(0,2)-1],J=k=>H[D(k).getDay()]+", "+T(k);
+const R=e=>e[1]===e[2]?T(e[1]):T(e[1])+" hingga "+T(e[2]);
+const F=k=>E.find(e=>k>=e[0]&&k<=e[2]);
+const V=k=>{const w=D(k).getDay(),e=F(k);return(w===0||w===6)&&k>MASUK&&k<=TAMAT&&!(e&&e[3]==="W")};
+const row=(c,l,a,b,x="div",y="")=>`<${x} class="r" ${y}><span class="k ${c}">${l}</span><span><span>${a}</span><span class="t">${b}</span></span></${x}>`;
+const now=new Date();now.setHours(0,0,0,0);
+const nx=E.find(e=>D(e[0])>=now);
+let sel=now.getFullYear()===2027?K(now.getMonth(),now.getDate()):nx?nx[0]:"12-03",m=+sel.slice(0,2)-1;
+function draw(){
+$("mt").textContent=M[m]+" 2027";
+const n=new Date(2027,m+1,0).getDate(),hb=[];
+for(let d=1;d<=n;d++){const x=hj(K(m,d));if(!hb.length||hb[hb.length-1].n!==x.n)hb.push(x)}
+$("hm").textContent=hb.map((x,i)=>x.n+(hb[i+1]&&hb[i+1].y===x.y?"":" "+x.y+"H")).join(" / ");let h="<span></span>".repeat((new Date(2027,m,1).getDay()+6)%7);
+for(let d=1;d<=n;d++){const k=K(m,d),v=on.L&&V(k);let e=F(k);if(e&&!on[e[3]])e=null;const b=e&&e[0]===k,a=k===MASUK,x=hj(k),c=CQ(k),q=on.B&&HL[k];
+h+=`<button data-k="${k}" class="${e?e[3]:c.length?"C":""}${b?" b":""}${a?" A":""}${q?" B":""}" aria-pressed="${k===sel}" aria-label="${J(k)}, ${hs(k)}${e?(b?", hari balik PB ":", cuti PB ")+N[e[3]]:""}${v?", lawatan ibu bapa":""}${a?", masuk asrama":""}${q?", "+NHL+" "+q[0]:""}${c.map(q=>", "+q[3]).join("")}"><span>${d}</span><u>${b?"<small>Balik</small>":a?"<small>Masuk</small>":q?KEK:""}${v?"<i></i>":""}</u><em lang="ar">${ar(x.d)}</em></button>`}
+$("gd").innerHTML=h;
+const e=F(sel);let x="";
+if(sel===MASUK)x+=row("A","Masuk","Masuk asrama","Lawatan bermula 9 Januari");
+if(e&&on[e[3]])x+=row(e[3],N[e[3]],e[4],`Balik: ${J(e[0])}<br>Cuti: ${R(e)}`);
+if(on.B&&HL[sel])x+=row("B",KEK+HL[sel][0],NHL,HL[sel][1]+" 2027");
+if(on.L&&V(sel))x+=row("L","Lawatan","Lawatan ibu bapa",(D(sel).getDay()===6?"12.30":"12.00")+" tengah hari hingga 6.00 petang");
+x+=CQ(sel).map(q=>row("C",q[2],q[3],q[0]===q[1]?T(q[0]):T(q[0])+" hingga "+T(q[1]))).join("");
+$("dh").innerHTML=J(sel)+` 2027<br><span style="color:var(--m);font-size:17px">${hs(sel)}</span>`;$("dt").innerHTML=x||'<p class="t n">Tiada PB, lawatan atau cuti</p>';
+$("ls").innerHTML=E.filter(e=>on[e[3]]&&e[0]<=K(m,n)&&e[2]>=K(m,1)).map(e=>row(e[3],N[e[3]],e[4],`Balik ${T(e[0])}, cuti ${R(e)}`,"button",`data-e="${e[0]}"`)).join("")||'<p class="t n">Tiada PB</p>';
+$("cs").hidden=!on.C;
+$("lc").innerHTML=Q.filter(q=>q[0]<=K(m,n)&&q[1]>=K(m,1)).map(q=>row("C",q[2],q[3],q[0]===q[1]?J(q[0]):T(q[0])+" hingga "+T(q[1]))).join("")||'<p class="t n">Tiada cuti</p>';
 }
-</script><style>
+const mv=x=>{const q=m+x;if(q<0||q>11)return;m=q;sel=(E.find(e=>+e[0].slice(0,2)===m+1)||[K(m,1)])[0];draw()};
+$("wd").innerHTML=["Isn","Sel","Rab","Kha","Jum","Sab","Ahd"].map(x=>`<span>${x}</span>`).join("");
+$("pv").onclick=()=>mv(-1);$("nt").onclick=()=>mv(1);
+$("gd").onclick=e=>{const b=e.target.closest("[data-k]");if(b){sel=b.dataset.k;draw();$("gd").querySelector(`[data-k="${sel}"]`).focus({preventScroll:true})}};
+$("ls").onclick=e=>{const b=e.target.closest("[data-e]");if(b){sel=b.dataset.e;m=+sel.slice(0,2)-1;draw()}};
+document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{const f=b.dataset.f;on[f]=!on[f];b.setAttribute("aria-pressed",on[f]);draw()});
+if(nx){const g=Math.round((D(nx[0])-now)/864e5);$("nx").textContent=g?g+" hari ke PB":"PB hari ini";$("nd").textContent=`${J(nx[0])} (${N[nx[3]]}, ${nx[4]})`}
+else{$("nx").textContent="Tiada lagi";$("nd").textContent="Semua PB 2027 selesai"}
+draw();
+}
+</script><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>
 /* iPhone: header maroon naik sampai ke bawah jam dan bateri */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 html{background:#6b1f2a}
 body{padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
-@supports(height:1dvh){:root{--u:clamp(5px,calc((100dvh - var(--st) - var(--sb))/100),8.4px)}}
+@supports(height:1dvh){:root{--h:clamp(40px,calc((100dvh - 356px - var(--st) - var(--sb))/6),56px)}}
 </style>
 </body></html>

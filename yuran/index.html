@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Checklist Peribadi: Yuran &amp; Bajet Tingkatan 2</title>
 <link rel="icon" href="../gambar/ikon-192.png"><link rel="apple-touch-icon" href="../gambar/ikon-180.png"><link rel="manifest" href="../manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="theme-color" content="#6b1f2a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#6b1f2a">
 <meta property="og:title" content="Checklist Peribadi: Yuran &amp; Bajet Tingkatan 2"><meta property="og:type" content="website"><meta property="og:url" content="https://exaviour2630.web.app/yuran/"><meta property="og:image" content="https://exaviour2630.web.app/gambar/thumb.png">
 <meta name="claude:search" content="Checklist peribadi yuran dan bajet, interaktif, untuk yuran sekolah Tingkatan 2 SBPI Rawang sesi 2027. Parents pilih pendapatan keluarga, jantina anak, subjek dan bahasa, kemudian tick yuran pilihan untuk lihat jumlah pilihan, baki yang perlu disediakan dan jumlah semua yuran 2027. Setiap yuran ada butang Bayar untuk simpan catatan peribadi tarikh, jumlah, ansuran dan akaun dalam telefon sendiri; page ini tidak menerima bayaran. School fee calculator and payment tracker in maroon and gold.">
 <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
@@ -191,4 +191,11 @@ hot?.ready?.(d=>{load(d);draw();if(d?.b&&(d.b==='semua'||ITEM.some(x=>x[0]===d.b
 #sudah{margin-top:4px}
 #senarai{margin-top:3px}.bw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}.bw .nota{margin:0!important;padding:0;background:none;color:var(--mute);font-size:13px;line-height:1.2}
 #salin{width:84px;min-height:36px;flex:none;margin:0;font-size:13px;line-height:1.1}footer{display:none}
-</style><style>.h{gap:8px}.h>div{flex:1}.h .sm{flex:none;width:66px;min-height:34px;font-size:12.5px;line-height:1.05;background:var(--m);color:#fff;padding:0 2px}.h .sm:disabled{background:#fff;color:#a3968c}#jumlah:read-only{background:#f4ece0}</style><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>header h1{padding:0 34px;font-size:clamp(14px,3.75vw,19px)!important}</style></body></html>
+</style><style>.h{gap:8px}.h>div{flex:1}.h .sm{flex:none;width:66px;min-height:34px;font-size:12.5px;line-height:1.05;background:var(--m);color:#fff;padding:0 2px}.h .sm:disabled{background:#fff;color:#a3968c}#jumlah:read-only{background:#f4ece0}</style><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>header h1{padding:0 34px;font-size:clamp(14px,3.75vw,19px)!important}</style><style>
+/* iPhone: header maroon naik sampai ke bawah jam dan bateri */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html{background:#6b1f2a}
+body{padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
+</style>
+</body></html>

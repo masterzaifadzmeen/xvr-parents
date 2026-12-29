@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalendar PB dan Lawatan 2027</title>
 <link rel="icon" href="../gambar/ikon-192.png"><link rel="apple-touch-icon" href="../gambar/ikon-180.png"><link rel="manifest" href="../manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="theme-color" content="#6b1f2a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#6b1f2a">
 <meta property="og:title" content="Kalendar PB dan Lawatan 2027"><meta property="og:type" content="website"><meta property="og:url" content="https://exaviour2630.web.app/kalendar/"><meta property="og:image" content="https://exaviour2630.web.app/gambar/thumb.png">
 <meta name="claude:search" content="Kalendar interaktif Pulang Bermalam (PB) dan lawatan ibu bapa Tingkatan 2 SEPINTAR 2027. Ibu bapa tekan tarikh untuk lihat PB wajib, PB pilihan, tarikh balik, tarikh cuti dan waktu lawatan, Sambutan Hari Lahir EXAVIOUR setiap suku, serta tapis ikut jenis. Setiap hari ada tarikh Hijrah dalam angka Arab, cuti sekolah KPM Kumpulan B dan cuti umum Selangor. Boarding school calendar for parents in maroon, gold and white.">
 <link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
@@ -148,4 +148,12 @@ if(nx){const g=Math.round((D(nx[0])-now)/864e5);$("nx").textContent=g?g+" hari k
 else{$("nx").textContent="Tiada lagi";$("nd").textContent="Semua PB 2027 selesai"}
 draw();
 }
-</script><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style></body></html>
+</script><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>
+/* iPhone: header maroon naik sampai ke bawah jam dan bateri */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html{background:#6b1f2a}
+body{padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
+@supports(height:1dvh){:root{--h:clamp(40px,calc((100dvh - 356px - var(--st) - var(--sb))/6),56px)}}
+</style>
+</body></html>

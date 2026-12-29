@@ -99,10 +99,13 @@ setInterval(draw,6e5);
 }
 </script><style>
 /* iPhone: header maroon naik sampai ke bawah jam dan bateri */
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--st:env(safe-area-inset-top,0px);--sx:min(22px,var(--st));--sb:env(safe-area-inset-bottom,0px)}
 html{background:#6b1f2a}
-body{padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
+html{overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh;padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
-@supports(height:1dvh){:root{--u:clamp(5px,calc((100dvh - var(--st) - var(--sb))/100),8.4px)}}
+@supports(height:1dvh){:root{--u:clamp(5px,calc((100dvh - var(--st) - var(--sx) - var(--sb))/100),8.4px)}}
+header{padding-top:calc(var(--u)*1.7 + var(--sx))!important}
+body::after{content:"";position:fixed;top:var(--st);left:0;right:0;bottom:-100px;background:#fbf7ef;z-index:-1}
 </style>
 </body></html>

@@ -63,8 +63,12 @@ const CUTI=[
 const HARI_LAHIR={"01-16":["Q1","Suku pertama"],"05-08":["Q2","Suku kedua"],"08-07":["Q3","Suku ketiga"],"11-06":["Q4","Suku keempat"]};
 const NAMA_HARI_LAHIR="Sambutan Hari Lahir EXAVIOUR";
 
+// BACAAN YASIN: senarai tarikh
+const YASIN=["01-29","03-19","04-30","06-25","07-23","08-20","09-24","10-22","11-26"];
+const NAMA_YASIN="Bacaan Yasin";
+
 const MASUK="01-03"; // hari masuk asrama; lawatan bermula hujung minggu berikutnya
 const TAMAT="12-04"; // hari terakhir lawatan
 
-return{PB,CUTI,HARI_LAHIR,NAMA_HARI_LAHIR,MASUK,TAMAT};
+return{PB,CUTI,HARI_LAHIR,NAMA_HARI_LAHIR,YASIN,NAMA_YASIN,MASUK,TAMAT};
 })();

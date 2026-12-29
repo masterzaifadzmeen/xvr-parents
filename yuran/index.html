@@ -191,11 +191,14 @@ hot?.ready?.(d=>{load(d);draw();if(d?.b&&(d.b==='semua'||ITEM.some(x=>x[0]===d.b
 #sudah{margin-top:4px}
 #senarai{margin-top:3px}.bw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}.bw .nota{margin:0!important;padding:0;background:none;color:var(--mute);font-size:13px;line-height:1.2}
 #salin{width:84px;min-height:36px;flex:none;margin:0;font-size:13px;line-height:1.1}footer{display:none}
-</style><style>.h{gap:8px}.h>div{flex:1}.h .sm{flex:none;width:66px;min-height:34px;font-size:12.5px;line-height:1.05;background:var(--m);color:#fff;padding:0 2px}.h .sm:disabled{background:#fff;color:#a3968c}#jumlah:read-only{background:#f4ece0}</style><style>header{position:relative}.blk{position:absolute;left:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>header h1{padding:0 34px;font-size:clamp(14px,3.75vw,19px)!important}</style><style>
+</style><style>.h{gap:8px}.h>div{flex:1}.h .sm{flex:none;width:66px;min-height:34px;font-size:12.5px;line-height:1.05;background:var(--m);color:#fff;padding:0 2px}.h .sm:disabled{background:#fff;color:#a3968c}#jumlah:read-only{background:#f4ece0}</style><style>header{position:relative}.blk{position:absolute;left:0;top:var(--sx);bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>header h1{padding:0 34px;font-size:clamp(14px,3.75vw,19px)!important}</style><style>
 /* iPhone: header maroon naik sampai ke bawah jam dan bateri */
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--st:env(safe-area-inset-top,0px);--sx:min(22px,var(--st));--sb:env(safe-area-inset-bottom,0px)}
 html{background:#6b1f2a}
-body{padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
+html{overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh;padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
+header{padding-top:calc(9px + var(--sx))!important}
+body::after{content:"";position:fixed;top:var(--st);left:0;right:0;bottom:-100px;background:#fbf7ef;z-index:-1}
 </style>
 </body></html>

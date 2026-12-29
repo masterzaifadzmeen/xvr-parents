@@ -22,6 +22,10 @@ python3 -m http.server 8000
 
 Kemudian buka http://localhost:8000
 
+## Deploy
+
+Setiap perubahan yang masuk ke `main` terus naik ke https://exaviour2630.web.app melalui GitHub Actions (`.github/workflows/deploy.yml`). Kunci disimpan dalam secret `FIREBASE_SERVICE_ACCOUNT`. Jangan sesekali letak kunci itu dalam repo.
+
 ## Peraturan kerja
 
 1. Jangan ubah `main` terus. Buat branch baru, kemudian buka pull request.
@@ -41,4 +45,3 @@ Kemudian buka http://localhost:8000
 - [ ] Akaun dan bulan bayaran PKKBT
 - [ ] Sahkan semua akaun, harga dan tarikh akhir untuk 2027 (data sekarang berdasarkan surat 2026)
 - [ ] Masa dan tempat Sambutan Hari Lahir EXAVIOUR
-- [ ] Ganti `USERNAME` dalam tiga fail `index.html` dengan nama akaun GitHub (untuk preview WhatsApp)

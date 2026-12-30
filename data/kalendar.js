@@ -73,8 +73,11 @@ const NAMA_HARI_LAHIR="Sambutan Hari Lahir EXAVIOUR";
 const YASIN=["01-29","03-19","04-30","06-25","07-23","08-20","09-24","10-22","11-26"];
 const NAMA_YASIN="Bacaan Yasin";
 
+// MEETING ONLINE: tarikh -> [nama, nota]
+const MEETING={"01-08":["Meeting XVR Parents","Online. Masa akan dimaklumkan"]};
+
 const MASUK="01-03"; // hari masuk asrama; lawatan bermula hujung minggu berikutnya
 const TAMAT="12-04"; // hari terakhir lawatan
 
-return{PB,CUTI,NOTA,HARI_LAHIR,NAMA_HARI_LAHIR,YASIN,NAMA_YASIN,MASUK,TAMAT};
+return{PB,CUTI,NOTA,HARI_LAHIR,NAMA_HARI_LAHIR,YASIN,NAMA_YASIN,MEETING,MASUK,TAMAT};
 })();

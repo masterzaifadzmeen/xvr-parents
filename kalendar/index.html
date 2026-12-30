@@ -27,6 +27,7 @@ header h1{font-size:30px;line-height:1.1}header p{color:#f3d9a4;margin-top:6px}
 </style>
 <header><a class="blk" href="../" aria-label="Kembali ke dashboard"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M14 4l-7 7 7 7"/></svg></a><img src="../gambar/logo-ibu-bapa.webp" alt="Logo Ibu Bapa Exaviour, Batch 2026-2030"><h1>Kalendar PB dan Lawatan</h1><p>Tingkatan 2, SEPINTAR 2027</p></header>
 <main>
+<div id="tg" role="group" aria-label="Paparan kalendar"><button data-v="b" aria-pressed="true">Bulan</button><button data-v="t" aria-pressed="false">Setahun</button></div>
 <section class="c pb" style="text-align:center"><p class="t">PB seterusnya</p><p id="nx"></p><p id="nd"></p></section>
 <style>
 #fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -72,7 +73,9 @@ h2+div{margin-top:10px}
 <section class="c" aria-live="polite"><h2 id="dh"></h2><div id="dt"></div></section>
 <section class="c"><h2>PB bulan ini</h2><div id="ls"></div></section>
 <section class="c" id="cs"><h2>Cuti sekolah bulan ini</h2><div id="lc"></div></section>
-<p class="t" style="text-align:center">PB dan lawatan tertakluk kepada perubahan pihak sekolah. Cuti sekolah ikut KPM Kumpulan B dan cuti umum Selangor. Ramadan, Syawal dan Zulhijjah muktamad selepas pengumuman rasmi. Tarikh Hijrah bermula selepas Maghrib hari sebelumnya.</p>
+<section id="th" aria-label="Kalendar setahun 2027"></section>
+<button id="sg">Simpan gambar kalendar</button>
+<p class="t nota" style="text-align:center">PB dan lawatan tertakluk kepada perubahan pihak sekolah. Cuti sekolah ikut KPM Kumpulan B dan cuti umum Selangor. Ramadan, Syawal dan Zulhijjah muktamad selepas pengumuman rasmi. Tarikh Hijrah bermula selepas Maghrib hari sebelumnya.</p>
 </main>
 <style>
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -120,7 +123,18 @@ const row=(c,l,a,b,x="div",y="")=>`<${x} class="r" ${y}><span class="k ${c}">${l
 const now=new Date();now.setHours(0,0,0,0);
 const nx=E.find(e=>D(e[0])>=now);
 let sel=now.getFullYear()===2027?K(now.getMonth(),now.getDate()):nx?nx[0]:"12-03",m=+sel.slice(0,2)-1;
+// Paparan setahun: 12 bulan dalam satu skrin
+function tahun(){$("th").innerHTML=M.map((n,q)=>{let h="<span></span>".repeat((new Date(2027,q,1).getDay()+6)%7);
+for(let d=1;d<=new Date(2027,q+1,0).getDate();d++){const k=K(q,d);let e=F(k);if(e&&!on[e[3]])e=null;
+h+=`<b class="${HL[k]||YASIN.includes(k)?"B":e?e[3]+(e[0]===k?" b":""):CQ(k).length?"C":""}${k===MASUK?" A":""}">${d}${on.L&&V(k)?"<i></i>":""}</b>`}
+return `<button data-m="${q}" aria-label="Buka ${n} 2027"><h2>${n}</h2><span class="w">${["I","S","R","K","J","S","A"].map(x=>`<span>${x}</span>`).join("")}</span><span class="d">${h}</span></button>`}).join("")}
+let gambar=null;
+function papar(v){document.body.classList.toggle("th",v==="t");document.querySelectorAll("#tg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));scrollTo(0,0);
+if(v==="t"&&!gambar)fetch("../gambar/kalendar-2027.png").then(r=>r.blob()).then(b=>gambar=new File([b],"Kalendar-PB-2027.png",{type:"image/png"})).catch(()=>{})}
+$("tg").onclick=e=>{const b=e.target.closest("[data-v]");if(b)papar(b.dataset.v)};
+$("sg").onclick=async()=>{if(gambar&&navigator.canShare&&navigator.canShare({files:[gambar]})){try{await navigator.share({files:[gambar]})}catch(e){}}else{const a=document.createElement("a");a.href="../gambar/kalendar-2027.png";a.download="Kalendar-PB-2027.png";a.click()}};
 function draw(){
+tahun();
 $("mt").textContent=M[m]+" 2027";
 const n=new Date(2027,m+1,0).getDate(),hb=[];
 for(let d=1;d<=n;d++){const x=hj(K(m,d));if(!hb.length||hb[hb.length-1].n!==x.n)hb.push(x)}
@@ -142,6 +156,7 @@ $("lc").innerHTML=Q.filter(q=>q[0]<=K(m,n)&&q[1]>=K(m,1)).map(q=>row("C",q[2],q[
 }
 const mv=x=>{const q=m+x;if(q<0||q>11)return;m=q;sel=(E.find(e=>+e[0].slice(0,2)===m+1)||[K(m,1)])[0];draw()};
 $("wd").innerHTML=["Isn","Sel","Rab","Kha","Jum","Sab","Ahd"].map(x=>`<span>${x}</span>`).join("");
+$("th").onclick=e=>{const b=e.target.closest("[data-m]");if(b){m=+b.dataset.m;sel=(E.find(x=>+x[0].slice(0,2)===m+1)||[K(m,1)])[0];draw();papar("b")}};
 $("pv").onclick=()=>mv(-1);$("nt").onclick=()=>mv(1);
 $("gd").onclick=e=>{const b=e.target.closest("[data-k]");if(b){sel=b.dataset.k;draw();$("gd").querySelector(`[data-k="${sel}"]`).focus({preventScroll:true})}};
 $("ls").onclick=e=>{const b=e.target.closest("[data-e]");if(b){sel=b.dataset.e;m=+sel.slice(0,2)-1;draw()}};
@@ -153,12 +168,24 @@ draw();
 </script><style>header{position:relative}.blk{position:absolute;left:0;top:var(--sx);bottom:0;width:44px;display:flex;align-items:center;justify-content:center;color:#fff}</style><style>
 /* iPhone: header maroon naik sampai ke bawah jam dan bateri */
 :root{--st:env(safe-area-inset-top,0px);--sx:min(22px,var(--st));--sb:env(safe-area-inset-bottom,0px)}
-html{background:#6b1f2a}
+html{background:#fbf7ef linear-gradient(#6b1f2a,#6b1f2a) 0 0/100% 160px no-repeat}
 html{overscroll-behavior-y:none}
 body{min-height:100vh;min-height:100dvh;padding-top:var(--st);padding-bottom:var(--sb);background:#6b1f2a linear-gradient(#fbf7ef,#fbf7ef) 0 100%/100% calc(100% - var(--st)) no-repeat}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:#6b1f2a;z-index:9}
-@supports(height:1dvh){:root{--h:clamp(40px,calc((100dvh - 356px - var(--st) - var(--sx) - var(--sb))/6),56px)}}
+@supports(height:1dvh){:root{--h:clamp(40px,calc((100dvh - 400px - var(--st) - var(--sx) - var(--sb))/6),56px)}}
 header{padding-top:calc(9px + var(--sx))!important}
 body::after{content:"";position:fixed;top:var(--st);left:0;right:0;bottom:-100px;background:#fbf7ef;z-index:-1}
+/* Pilihan Bulan / Setahun */
+#tg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--m);border-radius:8px;overflow:hidden;height:36px}
+#tg button{border:0;border-radius:0;background:#fff;color:var(--m);font-size:15px;line-height:1}#tg button[aria-pressed=true]{background:var(--m);color:#fff}
+#th,#sg{display:none}
+.th #th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.th #sg{display:flex;height:38px;background:var(--g);border-color:var(--g);font-size:15px}
+.th .c,.th .nota{display:none}.th #fl button{border:0;background:none;height:22px}.th main{gap:7px}
+:root{--y:16px}@supports(height:1dvh){:root{--y:clamp(13px,calc((100dvh - 398px - var(--st) - var(--sx) - var(--sb))/22),24px)}}
+#th button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 3px 4px;border-radius:7px;overflow:hidden;line-height:1}
+#th h2{font-size:14px;line-height:22px;color:#fff;background:var(--m);margin:0 -3px 2px}#th .w,#th .d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}#th .w{font-size:9px;line-height:11px;color:var(--mute)}#th .d{gap:1px}
+#th .w{margin-bottom:1px}#th b{position:relative;display:flex;align-items:center;justify-content:center;height:var(--y);font-weight:400;font-size:clamp(10px,calc(var(--y)*.64),14px);border-radius:3px}
+#th i{position:absolute;left:calc(50% - 1.5px);bottom:0;width:3px;height:3px;border-radius:50%;background:var(--v)}
+#th .C{background:#dce8f1;color:#234560}#th .W{background:var(--ms);color:var(--m)}#th .P{background:var(--gs);color:#5c3d00}#th .W.b{background:var(--m);color:#fff}#th .P.b{background:var(--g);color:var(--ink)}#th .B{background:var(--u);color:#fff}#th .B i{background:#8fd0a6}#th .A{box-shadow:inset 0 0 0 1px var(--m)}
 </style>
 </body></html>

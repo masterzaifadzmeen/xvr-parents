@@ -23,7 +23,13 @@ const PB=[
 ["10-15","10-16","10-17","P","Minggu 3"],
 ["10-26","10-27","10-31","W","Deepavali"],
 ["11-19","11-20","11-21","P","Minggu 3"],
-["12-03","12-04","12-04","W","Pulang akhir tahun, Tingkatan 1-4"]];
+["12-03","12-04","12-31","W","Pulang akhir tahun, Tingkatan 1-4"]];
+
+// NOTA TARIKH KEMBALI (belum disahkan sekolah). Buang baris bila sekolah dah sahkan.
+// [mula, akhir, nota]
+const NOTA=[
+["06-07","06-08","Tarikh kembali: tunggu pengesahan sekolah"],
+["12-03","12-31","Tarikh kembali ke asrama belum dimaklumkan"]];
 
 // CUTI SEKOLAH DAN CUTI UMUM
 // [mula, akhir, jenis, nama] cuti KPM Kumpulan B dan cuti umum Selangor
@@ -70,5 +76,5 @@ const NAMA_YASIN="Bacaan Yasin";
 const MASUK="01-03"; // hari masuk asrama; lawatan bermula hujung minggu berikutnya
 const TAMAT="12-04"; // hari terakhir lawatan
 
-return{PB,CUTI,HARI_LAHIR,NAMA_HARI_LAHIR,YASIN,NAMA_YASIN,MASUK,TAMAT};
+return{PB,CUTI,NOTA,HARI_LAHIR,NAMA_HARI_LAHIR,YASIN,NAMA_YASIN,MASUK,TAMAT};
 })();

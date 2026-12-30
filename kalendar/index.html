@@ -36,6 +36,7 @@ header h1{font-size:30px;line-height:1.1}header p{color:#f3d9a4;margin-top:6px}
 #fl button[aria-pressed=false] i{opacity:.35}
 #fl i{width:12px;height:12px;border-radius:3px;flex:none}
 </style>
+<div id="yr">2027</div>
 <div id="fl" role="group" aria-label="Tapis kalendar">
 <button data-f="W" aria-pressed="true"><i style="background:var(--m)"></i>PB wajib</button>
 <button data-f="P" aria-pressed="true"><i style="background:var(--g)"></i>PB pilihan</button>
@@ -103,7 +104,7 @@ main{gap:8px;padding:8px 12px 20px}.c{padding:8px 10px}
 <script src="../data/kalendar.js"></script>
 <script>
 {
-const{PB:E,CUTI:Q,HARI_LAHIR:HL,NAMA_HARI_LAHIR:NHL,YASIN,NAMA_YASIN:NY,MASUK,TAMAT}=window.KALENDAR; // data/kalendar.js
+const{PB:E,CUTI:Q,NOTA,HARI_LAHIR:HL,NAMA_HARI_LAHIR:NHL,YASIN,NAMA_YASIN:NY,MASUK,TAMAT}=window.KALENDAR; // data/kalendar.js
 // Awal bulan Hijri ikut takwim Malaysia: [tahun, bulan, hari, nama, singkatan, tahun Hijri]
 const Hj=[[2026,12,11,"Rejab","Rej",1448],[2027,1,10,"Syaaban","Sya",1448],[2027,2,8,"Ramadan","Ram",1448],[2027,3,10,"Syawal","Syw",1448],[2027,4,9,"Zulkaedah","Zkh",1448],[2027,5,8,"Zulhijjah","Zhj",1448],[2027,6,6,"Muharam","Muh",1449],[2027,7,6,"Safar","Saf",1449],[2027,8,4,"Rabiulawal","Raw",1449],[2027,9,2,"Rabiulakhir","Rak",1449],[2027,10,2,"Jamadilawal","Jaw",1449],[2027,10,31,"Jamadilakhir","Jak",1449],[2027,11,30,"Rejab","Rej",1449],[2027,12,29,"Syaaban","Sya",1449]].map(x=>({t:new Date(x[0],x[1]-1,x[2]),n:x[3],s:x[4],y:x[5]}));
 const hj=k=>{const d=D(k),x=Hj.filter(x=>x.t<=d).pop();return{d:Math.round((d-x.t)/864e5)+1,n:x.n,s:x.s,y:x.y}};
@@ -149,6 +150,7 @@ if(YASIN.includes(sel))x+=row("B",YSN,NY,J(sel)+" 2027");
 if(HL[sel])x+=row("B",KEK+HL[sel][0],NHL,HL[sel][1]+" 2027");
 if(on.L&&V(sel))x+=row("L","Lawatan","Lawatan ibu bapa",(D(sel).getDay()===6?"12.30":"12.00")+" tengah hari hingga 6.00 petang");
 x+=CQ(sel).map(q=>row("C",q[2],q[3],q[0]===q[1]?T(q[0]):T(q[0])+" hingga "+T(q[1]))).join("");
+x+=NOTA.filter(q=>sel>=q[0]&&sel<=q[1]).map(q=>`<p class="n" style="color:var(--m);font-size:15px;border-top:1px solid var(--line)">${q[2]}</p>`).join("");
 $("dh").innerHTML=J(sel)+` 2027<br><span style="color:var(--m);font-size:17px">${hs(sel)}</span>`;$("dt").innerHTML=x||'<p class="t n">Tiada PB, lawatan atau cuti</p>';
 $("ls").innerHTML=E.filter(e=>on[e[3]]&&e[0]<=K(m,n)&&e[2]>=K(m,1)).map(e=>row(e[3],N[e[3]],e[4],`Balik ${T(e[0])}, cuti ${R(e)}`,"button",`data-e="${e[0]}"`)).join("")||'<p class="t n">Tiada PB</p>';
 $("cs").hidden=!on.C;
@@ -178,10 +180,11 @@ body::after{content:"";position:fixed;top:var(--st);left:0;right:0;bottom:-100px
 /* Pilihan Bulan / Setahun */
 #tg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--m);border-radius:8px;overflow:hidden;height:36px}
 #tg button{border:0;border-radius:0;background:#fff;color:var(--m);font-size:15px;line-height:1}#tg button[aria-pressed=true]{background:var(--m);color:#fff}
-#th,#sg{display:none}
+#th,#sg,#yr{display:none}
+.th #yr{display:flex;align-items:center;gap:12px;color:var(--m);font-size:28px;line-height:1}#yr::before,#yr::after{content:"";flex:1;height:2px;background:var(--g)}
 .th #th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.th #sg{display:flex;height:38px;background:var(--g);border-color:var(--g);font-size:15px}
 .th .c,.th .nota{display:none}.th #fl button{border:0;background:none;height:22px}.th main{gap:7px}
-:root{--y:16px}@supports(height:1dvh){:root{--y:clamp(13px,calc((100dvh - 398px - var(--st) - var(--sx) - var(--sb))/22),24px)}}
+:root{--y:16px}@supports(height:1dvh){:root{--y:clamp(13px,calc((100dvh - 434px - var(--st) - var(--sx) - var(--sb))/22),24px)}}
 #th button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 3px 4px;border-radius:7px;overflow:hidden;line-height:1}
 #th h2{font-size:14px;line-height:22px;color:#fff;background:var(--m);margin:0 -3px 2px}#th .w,#th .d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}#th .w{font-size:9px;line-height:11px;color:var(--mute)}#th .d{gap:1px}
 #th .w{margin-bottom:1px}#th b{position:relative;display:flex;align-items:center;justify-content:center;height:var(--y);font-weight:400;font-size:clamp(10px,calc(var(--y)*.64),14px);border-radius:3px}

@@ -47,6 +47,7 @@ main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:calc(var(--u)*1.7) 
 .nt{text-align:center;font-size:13px;line-height:1.2;color:#6d5a55}
 </style>
 <main>
+<a id="pg" href="pengumuman/" hidden><i><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-14 32 32)"><path d="M15 38h9l4 15a3 3 0 0 1-3 4h-4a3 3 0 0 1-3-2z" fill="#fff"/><path d="M10 22h13v20H10a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z" fill="#fff"/><path d="M23 22L44 9v46L23 42z" fill="#fff"/><rect x="42" y="6" width="6" height="52" rx="3" fill="#fff"/></g><path d="M52 17l6-5M55 28h8M53 39l7 4" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg></i><strong id="pn" hidden></strong><span><small>PENGUMUMAN</small><b id="pj"></b><em id="pt"></em></span><svg class="pk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
 <a id="yr" href="yuran/"><h2 id="yt"></h2><div id="yi"></div></a>
 <nav class="bt" aria-label="Pautan utama">
 <a href="yuran/" style="background:var(--g)">
@@ -62,6 +63,7 @@ main{flex:1;width:100%;max-width:480px;margin:0 auto;padding:calc(var(--u)*1.7) 
 </main>
 <script src="data/kalendar.js"></script>
 <script src="data/yuran.js"></script>
+<script src="data/pengumuman.js"></script>
 <script>
 {
 const{PB:E,MASUK,TAMAT}=window.KALENDAR,Y=window.DATA_YURAN.IKUT_BULAN; // folder data/
@@ -101,6 +103,23 @@ draw();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
 setInterval(draw,6e5);
 }
+
+// Jalur pengumuman
+{
+const P=window.PENGUMUMAN,$=i=>document.getElementById(i);
+const HR=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],BL=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const jalur=()=>{const a=P.senarai(),n=P.belumBaca(),p=a[0];
+ $("pg").hidden=!p;document.body.classList.toggle("ad",!!p);if(!p)return;
+ const d=new Date(p.tarikh+"T00:00:00");
+ $("pj").textContent=p.tajuk;$("pt").textContent=(p.jenis==="Tarikh tutup"?"Hingga ":"")+HR[d.getDay()]+", "+d.getDate()+" "+BL[d.getMonth()];
+ $("pn").hidden=!n;$("pn").textContent=n;
+ $("pg").setAttribute("aria-label",`Pengumuman: ${p.tajuk}, ${$("pt").textContent}${n?`, ${n} belum dibaca`:""}`)};
+const baru=()=>{jalur();P.kemas().then(jalur)};
+baru();
+addEventListener("pageshow",e=>{if(e.persisted)baru()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)baru()});
+setInterval(baru,3e5);
+}
 </script><style>
 /* iPhone: header maroon naik sampai ke bawah jam dan bateri */
 :root{--st:env(safe-area-inset-top,0px);--sx:min(22px,var(--st));--sb:env(safe-area-inset-bottom,0px)}
@@ -113,5 +132,15 @@ header{padding-top:calc(var(--u)*1.7 + var(--sx))!important}
 body::after{content:"";position:fixed;top:var(--st);left:0;right:0;bottom:-100px;background:#fbf7ef;z-index:-1}
 /* Butang laporan sekolah */
 #gl{width:calc(var(--u)*20)!important;height:calc(var(--u)*20)!important}#no{font-size:calc(var(--u)*7.4)}main{gap:calc(var(--u)*1.1);padding-top:calc(var(--u)*1.3);padding-bottom:calc(var(--u)*1)}.bt{grid-template-rows:1fr auto;gap:10px;max-height:330px}.bt a{min-height:calc(var(--u)*15);font-size:clamp(16px,calc(var(--u)*2.4),20px);gap:calc(var(--u)*.6)}.bt svg{width:calc(var(--u)*9);height:calc(var(--u)*9)}.bt .kc{min-height:0;height:calc(var(--u)*7.600);flex-direction:row;gap:8px;background:#fff!important;border:2px solid var(--m);color:var(--m)!important;font-size:clamp(14px,calc(var(--u)*2),17px)}.bt .kc svg{width:calc(var(--u)*4.600);height:calc(var(--u)*4.600);flex:none}.bt .kc svg [fill="#fff"]{fill:#fbeccb}
+/* Jalur pengumuman */
+#pg{position:relative;display:flex;align-items:stretch;background:#5b4080;color:#fff;border-radius:12px;overflow:hidden;height:clamp(60px,calc(var(--u)*9.4 + 7px),78px);flex:none}#pg[hidden],#pn[hidden]{display:none}
+#pg i{width:82px;flex:none;background:#3d2860;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,100% 0,84% 100%,0 100%)}#pg i svg{width:50px;margin:8px 13px 0 0}
+#pg span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;line-height:1.1}#pg small{font-size:13px;letter-spacing:1.5px;color:#f6cf82}
+#pg b{font-weight:400;font-size:16.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:2px;margin-bottom:-2px}#pg em{font-style:normal;font-size:14px;color:#e6dcf4}
+#pg .pk{width:20px;margin:0 6px 0 2px;flex:none;align-self:center}
+#pn{position:absolute;left:51px;top:5px;min-width:23px;height:23px;padding:0 4px;border-radius:12px;background:#d4202f;color:#fff;border:2px solid #fff;font-weight:400;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+.ad main{gap:8px}.ad #gl{width:calc(var(--u)*18.5)!important;height:calc(var(--u)*18.5)!important}.ad .bt{gap:8px}
+.ad #yi{padding:calc(var(--u)*.8) 4px}.ad #yi span{width:calc(var(--u)*5);height:calc(var(--u)*5)}.ad #yi svg{width:calc(var(--u)*3.3);height:calc(var(--u)*3.3)}
+.ad .bt a:not(.kc){min-height:calc(var(--u)*9);gap:3px;font-size:clamp(15px,calc(var(--u)*2.3),18px);line-height:1.05}.ad .bt a:not(.kc) svg{width:calc(var(--u)*6);height:calc(var(--u)*6)}
 </style>
 </body></html>

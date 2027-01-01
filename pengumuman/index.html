@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pengumuman XVR Parents</title>
+<link rel="icon" href="../gambar/ikon-192.png"><link rel="apple-touch-icon" href="../gambar/ikon-180.png"><link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="XVR Parents"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#6b1f2a">
+<meta property="og:title" content="Pengumuman XVR Parents"><meta property="og:type" content="website"><meta property="og:url" content="https://exaviour2630.web.app/pengumuman/"><meta property="og:image" content="https://exaviour2630.web.app/gambar/thumb.png">
+<link href="https://fonts.googleapis.com/css2?family=Alatsi&display=swap" rel="stylesheet">
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sx:min(22px,var(--st));--sb:env(safe-area-inset-bottom,0px);--m:#6b1f2a;--g:#e0a43a;--ink:#2e1418}
+*{box-sizing:border-box;min-width:0;margin:0;font-weight:400}
+html{background:#fbf7ef linear-gradient(#6b1f2a,#6b1f2a) 0 0/100% 160px no-repeat;overscroll-behavior-y:none}
+body{min-height:100vh;min-height:100dvh;background:#fbf7ef;color:var(--ink);font:400 17px/1.35 Alatsi,"Helvetica Neue",Arial,sans-serif;padding-bottom:var(--sb);overflow-x:clip}
+header{position:sticky;top:0;z-index:2;background:var(--m);color:#fff;border-bottom:4px solid var(--g);padding:calc(var(--st) + var(--sx)) 56px 0;height:calc(64px + var(--st) + var(--sx));display:flex;align-items:center;justify-content:center}
+h1{font-size:22px;line-height:1.1}
+header a{position:absolute;left:4px;bottom:8px;width:48px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+main{max-width:620px;margin:auto;padding:16px 14px 32px;display:grid;gap:14px}
+.an{background:#fff;border:1.5px solid #e8dcc4;border-top:5px solid #5b4080;border-radius:12px;padding:16px}
+.tp{display:flex;align-items:center;gap:12px}.tx{flex:1}.tx h2{font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+.ms{display:flex;align-items:center;gap:6px;color:var(--m);margin-top:7px;line-height:1.1}.ms svg{flex:none}
+.dt{width:58px;flex:none;border:1.5px solid var(--m);border-radius:8px;overflow:hidden;text-align:center;line-height:1}.dt span{display:block}
+.dt .h{background:var(--m);color:#fff;font-size:13px;padding:4px 0}.dt .n{font-size:25px;color:var(--m);margin:5px 0 1px}.dt .b{font-size:13px;margin-bottom:5px}
+.tt .dt .h{background:#c42030}.tt .dt .n{color:#c42030}
+.bu{margin-top:14px;padding-top:13px;border-top:1px solid #efe6d5;white-space:pre-line;overflow-wrap:anywhere}
+.jb{display:flex;align-items:center;justify-content:center;gap:9px;height:48px;margin-top:14px;border-radius:9px;background:var(--g);color:var(--ink);font-size:18px;line-height:1;text-decoration:none}
+.ko{text-align:center;color:#6d5a55;padding:48px 16px}
+</style></head><body>
+<header><a href="../" aria-label="Kembali ke dashboard"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Pengumuman</h1></header>
+<main id="ls"></main>
+<script src="../data/pengumuman.js"></script>
+<script>
+{
+const P=window.PENGUMUMAN,ls=document.getElementById("ls");
+const HP=["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"],HR=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],BS=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogos","Sep","Okt","Nov","Dis"],BL=["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const JAM='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2"/></svg>';
+const VID='<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5L23 6.5v11l-5.500-4z"/></svg>';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const papar=()=>{const a=P.senarai();
+ ls.replaceChildren(...(a.length?a.map(p=>{
+  const d=new Date(p.tarikh+"T00:00:00"),tt=p.jenis==="Tarikh tutup",k=el("article","an"+(tt?" tt":"")),tp=el("div","tp"),tx=el("div","tx"),ms=el("p","ms"),dt=el("div","dt");
+  ms.innerHTML=JAM;ms.append(el("span","",tt?`Hingga ${HR[d.getDay()]}, ${d.getDate()} ${BL[d.getMonth()]}${p.masa?", "+p.masa:""}`:p.masa||"Masa akan dimaklumkan"));
+  tx.append(el("h2","",p.tajuk),ms);dt.append(el("span","h",tt?"Tutup":HP[d.getDay()]),el("span","n",d.getDate()),el("span","b",BS[d.getMonth()]));
+  tp.append(tx,dt);k.append(tp);
+  if(p.butiran)k.append(el("p","bu",p.butiran));
+  if(p.link){const b=el("a","jb");b.href=p.link;b.target="_blank";b.rel="noopener noreferrer";if(p.butang==="Join Meeting")b.innerHTML=VID;b.append(p.butang||"Buka Link");k.append(b)}
+  return k}):[el("p","ko","Tiada pengumuman buat masa ini.")]));
+ P.tandaBaca()};
+const baru=()=>P.kemas().then(papar);
+papar();baru();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)baru()});
+}
+</script>
+</body></html>
